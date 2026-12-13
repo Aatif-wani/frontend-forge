@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Ex12</title>
+  </head>
+  <body>
+    <button class="js-finished">Add to cart</button>
+    <p class = "message"></p>
+
+
+   
+     
+      
+      
+    <script>
+        const element = document.querySelector('.js-finished');
+        let timeoutId;
+        
+        element.addEventListener('click',() => {
+            document.querySelector('.message').innerHTML = 'Added';
+            clearTimeout(timeoutId);
+ 
+        timeoutId = setTimeout(()=>{
+            document.querySelector('.message').innerHTML = '';
+
+                 
+            }
+            , 2000) 
+
+        })
+        
+
+
+            
+    </script>
+  </body>
+</html>

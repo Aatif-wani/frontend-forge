@@ -1,0 +1,28 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Ex12</title>
+</head>
+<body>
+
+    <button class="js-finished">Finish</button>
+
+    <script>
+        const element = document.querySelector('.js-finished');
+
+        element.addEventListener('click', () => {
+
+            element.innerText = 'Loading';
+
+            console.log('Button clicked');
+
+            setTimeout(() => {
+                element.innerText = 'Finished';
+            }, 3000);
+
+        });
+    </script>
+
+</body>
+</html>
+ 

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <script type="text/babel">
+       
+      const paragraph = <p></p>;
+      const productCost = 10 + 8 * 2;
+      const CurrentDate = dayjs().format('MMMM D');
+       
+
+    
+      const container = document.querySelector('.js-container');
+      const root = ReactDOM.createRoot(container);
+       setInterval(() =>{
+        const CurrentTime = dayjs().format('HH:mm:ss');
+          const div = (
+        <div>
+          <p>Product cost: ${productCost}</p>
+          <p>Currentdate:{CurrentDate}</p>
+          <p>Currenttime:{CurrentTime}</p>
+          </div>
+      );
+      
+
+         
+        root.render(div);
+
+      }, 1000);
+    </script>
+  </body>
+</html>

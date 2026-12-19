@@ -17,6 +17,13 @@
 </p>
 
 ---
+## 🚀 Projects
+
+- 🤖 **Chatbot App**
+- 🛒 **E-commerce App**
+- - 📦 **Amazon Clone**
+
+---
 
 ## 📚 What I've Practiced
 
@@ -28,8 +35,7 @@
 | 🟩🟩🟩🟩⬜⬜ **Strong** | TypeScript | Typed React components and props |
 | 🟩🟩🟩⬜⬜⬜ **Growing** | Vite | Proper React project setup |
 | 🟩🟩🟩⬜⬜⬜ **Growing** | Vitest | Automated tests in React |
-
-**Projects:** a chatbot app and an e-commerce app.
+ 
 
 ## 🛠️ Run Locally
 

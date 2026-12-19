@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>States</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <script type="text/babel">
+        
+         
+
+        function InputBox({inputText,updateMessage}){
+                      
+                function message(event){
+                    updateMessage(event.target.value);
+                }
+                function remove(){
+                updateMessage('')
+            }
+                function show(){
+                updateMessage('Simon')
+                 }
+
+                 
+                return (
+                    <>
+                    <input 
+                    onChange = {message}
+                    value ={inputText}>          
+                    </input>
+                    <button onClick={show}>Example</button>
+                    <button onClick = {remove}>
+                        Reset
+                    </button>
+                    </>
+                )
+        }
+        function Display({inputText}){
+            return (
+                <p>Hello {inputText}</p>
+
+            );
+        }
+         
+        
+         
+        function App(){
+            const [inputText,updateMessage] = React.useState('');
+            return(
+                <>
+                    <InputBox 
+                    inputText={inputText}
+                    updateMessage={updateMessage}
+                    />
+                    <Display
+                    inputText={inputText}
+                    />
+                     
+                   
+                     
+                </>
+
+            );
+        }
+        
+       
+      const container = document.querySelector(".js-container");
+      const root = ReactDOM.createRoot(container);
+      root.render(<App/>);
+    </script>
+  </body>
+</html>

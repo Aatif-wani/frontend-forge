@@ -87,9 +87,8 @@ Open any HTML file in your browser. For the React projects, run `npm install` an
 
 Every exercise here was practiced, run, and pushed while learning from [**SuperSimpleDev**](https://github.com/SuperSimpleDev)'s courses. Thank you for making great web development teaching free for everyone.
 
----
-
-<p align="center">⭐ Learning by building, one exercise at a time. ⭐</p>
+ 
+ 
 
 ---
 

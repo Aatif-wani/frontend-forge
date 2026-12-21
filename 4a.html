@@ -23,9 +23,24 @@
          
 
         function App() {
+          const [isButtonOn, setIsButtonOn] = React.useState(true);
+
+          function switchButtonOn() {
+          // Another solution is: setIsButtonOn(!isButtonOn);
+          if (isButtonOn) {
+            setIsButtonOn(false);
+          } else {
+            setIsButtonOn(true);
+          }
+        }
+            
             return(
                  <div>
-                    <button className="on-Button">ON</button>
+                    <button className="on-Button"
+                    onClick ={switchButtonOn}
+                    >{isButtonOn ? 'ON' : 'OFF'}
+                    </button>
+                    
                     </div>
         );}
               

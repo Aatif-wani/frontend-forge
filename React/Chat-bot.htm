@@ -40,7 +40,7 @@
                     setInputText('');
                     setChatMessages([
                         ...newChatMessages,{
-                        message :'Loading....',
+                        message :<img src="loading-spinner.gif" width = "50"/>,
                         sender: 'robot',
                         id: crypto.randomUUID()
                         }
@@ -98,8 +98,19 @@
           
         }
         function ChatMessages({chatMessages}){
-            return(
-                <>
+            const chatMessageRef = useAutoScroll([chatMessages]);
+
+            if(chatMessages.length === 0){
+                return(
+                    <div style={{textAlign: 'center'}} >
+                        Welcome to teh chatbot project! Send a message using the textbox below.
+                    </div>
+
+                );
+            }
+            else{
+                return(
+                <div ref={chatMessageRef}>
                  {chatMessages.map((chatMessage) => {
                     return (
                         //convert each chat message object into a chat message component 
@@ -110,28 +121,30 @@
                         />
                     );
                  })}
-                </>
+                </div>
 
             );
+
+            }
+            
         }
+        function useAutoScroll(dependencies) {
+            const chatMessageRef = React.useRef();
+
+            React.useEffect(() => {
+                const containerElem = chatMessageRef.current;
+
+                if (containerElem) {
+                    containerElem.scrollTop = containerElem.scrollHeight;
+                }
+            }, dependencies);
+
+            return chatMessageRef;
+        }
+         
+
    function App() {
-        const [chatMessages, setChatMessages] = React.useState([{
-          message: 'hello chatbot',
-          sender: 'user',
-          id: 'id1'
-        }, {
-          message: 'Hello! How can I help you?',
-          sender: 'robot',
-          id: 'id2'
-        }, {
-          message: 'can you get me todays date?',
-          sender: 'user',
-          id: 'id3'
-        }, {
-          message: 'Today is September 27',
-          sender: 'robot',
-          id: 'id4'
-        }]);
+        const [chatMessages, setChatMessages] = React.useState([]);
         // const [chatMessages, setChatMessages] = array;
         // const chatMessages = array[0];
         // const setChatMessages = array[1];

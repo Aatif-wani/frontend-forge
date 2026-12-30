@@ -48,6 +48,7 @@
 
         function autoClick() {
           setInterval(() => {
+            // buttonRef.current = The actual HTML button element.
             const buttonElem = buttonRef.current;
             if (buttonElem) {
               buttonElem.click();

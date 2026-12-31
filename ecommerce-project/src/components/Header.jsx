@@ -5,7 +5,7 @@ import './header.css'
     return (
         <>
             <div className="header">
-            <div classNameName="left-section">
+            <div className="left-section">
                 <Link to="/" className="header-link">
                 <img className="logo"
                     src="images/logo-white.png" />

@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { Chatbot } from 'supersimpledev';
 import LoadingImage from '../assets/loading-spinner.gif';
 import './ChatInput.css';
+import dayjs from 'dayjs';
+
 
 
 export function ChatInput({ chatMessages, setChatMessages }) {
@@ -26,7 +28,8 @@ export function ChatInput({ chatMessages, setChatMessages }) {
       {
         message: messageText,
         sender: 'user',
-        id: crypto.randomUUID()
+        id: crypto.randomUUID(),
+        time: dayjs().valueOf()
       }
     ];
 
@@ -40,7 +43,8 @@ export function ChatInput({ chatMessages, setChatMessages }) {
       {
         message: <img src={LoadingImage} className="loading-spinner" />,
         sender: 'robot',
-        id: crypto.randomUUID()
+        id: crypto.randomUUID(),
+
       }
     ]);
 
@@ -53,11 +57,16 @@ export function ChatInput({ chatMessages, setChatMessages }) {
       {
         message: response,
         sender: 'robot',
-        id: crypto.randomUUID()
+        id: crypto.randomUUID(),
+        time: dayjs().valueOf()
+
       }
     ]);
 
     setIsLoading(false);
+  }
+  function clearMessage(){
+    setInputText('');
   }
 
   // Enter and Escape functionality
@@ -90,6 +99,12 @@ export function ChatInput({ chatMessages, setChatMessages }) {
         className="send-button"
       >
         Send
+      </button>
+      <button
+      onClick={clearMessage}
+      className="clear-button"
+      >
+        Clear
       </button>
 
     </div>

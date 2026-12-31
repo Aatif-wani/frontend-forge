@@ -21,6 +21,16 @@
   font-size: 15px;
   cursor: pointer;
 }
+.clear-button{
+  background-color: rgb(238, 238, 238);
+  padding: 12px 20px;
+  margin-left: 10px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+
+}
 .loading-spinner {
   height: 40px;
   margin: -15px;

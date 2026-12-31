@@ -5,9 +5,9 @@ return (
   <>
     <div className="tracking-page">
       <div className="order-tracking">
-        <Link className="back-to-orders-link link-primary" to="orders.html">
+        <a className="back-to-orders-link link-primary" href="/orders">
           View all orders
-        </Link>
+        </a>
 
         <div className="delivery-date">
           Arriving on Monday, June 13
